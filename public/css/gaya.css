@@ -124,7 +124,22 @@ th{background:#F7F5EF;text-align:left;font-weight:600;color:var(--lembut);font-s
 td{padding:11px 12px;border-bottom:1px solid #F0ECE2;vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.aksi{white-space:nowrap}
-td.aksi .baris-tombol{flex-wrap:nowrap}
+td.aksi .baris-tombol{display:grid;grid-template-columns:repeat(2,auto);justify-content:start}
+td.waktu{min-width:130px}
+/* tabel peserta jadi kartu di HP, supaya tidak perlu geser ke samping */
+@media (max-width:600px){
+  .kartu-hp{overflow:visible;border:0;border-radius:0;background:transparent}
+  .kartu-hp table,.kartu-hp tbody,.kartu-hp tr,.kartu-hp td{display:block}
+  .kartu-hp thead,.kartu-hp td.no{display:none}
+  .kartu-hp tr{border:1px solid var(--garis);border-radius:14px;background:#fff;padding:12px 14px;margin-bottom:10px}
+  .kartu-hp tr:last-child{margin-bottom:0}
+  .kartu-hp td{border:0;padding:2px 0}
+  .kartu-hp td[data-label]::before{content:attr(data-label) ": ";color:var(--redup);font-size:12.5px}
+  .kartu-hp td[data-label]:empty{display:none}
+  .kartu-hp td.waktu{min-width:0}
+  .kartu-hp td.aksi{white-space:normal;padding-top:10px}
+  .kartu-hp td.aksi .baris-tombol{display:flex;flex-wrap:wrap}
+}
 tr.dicabut td{color:#9A948A;text-decoration:line-through}
 tr.dicabut td.aksi{text-decoration:none}
 

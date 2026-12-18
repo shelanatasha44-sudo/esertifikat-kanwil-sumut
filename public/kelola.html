@@ -317,7 +317,7 @@ async function layarAcara(id) {
       <div class="judul-hal" style="margin-bottom:12px"><div><h2>Sertifikat Terbit</h2><div class="kecil" id="ringkasPeserta"></div></div>
         <div class="baris-tombol"><button class="tombol garis kecil" id="tambahManual">+ Tambah Manual</button><button class="tombol garis kecil" id="unduhCsv">Unduh Rekap (CSV)</button></div></div>
       <div class="alat"><input type="search" id="cariPeserta" placeholder="Cari nama, email, atau nomor"></div>
-      <div class="tabel-wadah"><table><thead><tr><th>No</th><th>Nama</th><th>Instansi</th><th>Peran</th><th>Nomor</th><th>Waktu</th><th>Email</th><th>Aksi</th></tr></thead><tbody id="tbPeserta"></tbody></table></div>
+      <div class="tabel-wadah kartu-hp"><table><thead><tr><th>No</th><th>Nama</th><th>Instansi</th><th>Peran</th><th>Nomor</th><th>Waktu</th><th>Email</th><th>Aksi</th></tr></thead><tbody id="tbPeserta"></tbody></table></div>
     </div>`;
 
   // QR daftar hadir
@@ -345,11 +345,11 @@ function gambarTabel() {
   $('#ringkasPeserta').textContent = `${sah} sertifikat sah${dataPeserta.length > sah ? ', ' + (dataPeserta.length - sah) + ' dibatalkan' : ''}`;
   $('#tbPeserta').innerHTML = daftar.length ? daftar.map((p) => `
     <tr class="${p.status === 'dicabut' ? 'dicabut' : ''}" data-pk="${esc(p.pk)}">
-      <td>${p.urut}</td>
+      <td class="no">${p.urut}</td>
       <td><b style="font-weight:600">${esc(p.nama)}</b><div class="kecil">${esc(p.email || '')}</div></td>
-      <td>${esc(p.instansi || '')}</td><td>${esc(p.peran || '')}</td><td style="white-space:nowrap">${esc(p.nomor)}</td>
-      <td class="kecil" style="white-space:nowrap">${esc(Umum.waktuJam(p.waktu))}</td>
-      <td>${!p.email ? '<span class="kecil">Tanpa email</span>' : p.email_status === 'terkirim' ? '<span class="chip ok">Terkirim</span>' : p.email_status === 'gagal' ? '<span class="chip merah">Gagal</span>' : p.email_status === 'dikirim' ? '<span class="chip biru">Diproses</span>' : '<span class="chip tutup">Belum</span>'}</td>
+      <td data-label="Instansi">${esc(p.instansi || '')}</td><td data-label="Peran">${esc(p.peran || '')}</td><td data-label="Nomor" style="white-space:nowrap">${esc(p.nomor)}</td>
+      <td class="kecil waktu" data-label="Waktu">${esc(Umum.waktuJam(p.waktu))}</td>
+      <td data-label="Email">${!p.email ? '<span class="kecil">Tanpa email</span>' : p.email_status === 'terkirim' ? '<span class="chip ok">Terkirim</span>' : p.email_status === 'gagal' ? '<span class="chip merah">Gagal</span>' : p.email_status === 'dikirim' ? '<span class="chip biru">Diproses</span>' : '<span class="chip tutup">Belum</span>'}</td>
       <td class="aksi"><div class="baris-tombol" style="gap:6px">
         <button class="tombol garis kecil" data-aksi="unduh" ${p.status === 'dicabut' ? 'disabled' : ''}>PDF</button>
         <button class="tombol garis kecil" data-aksi="email" ${p.status === 'dicabut' || !p.email ? 'disabled' : ''}>Kirim Email</button>
